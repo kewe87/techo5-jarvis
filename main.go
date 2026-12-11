@@ -1,26 +1,43 @@
-// techo5-jarvis gives the device the Jarvis skin: a heads-up display's palette, cards and a faint grid
-// and ring behind the home clock. Nothing of it runs while the screen is drawn; the program puts the
-// picture and the pack once, and keeps the connection open, as the skin goes when it closes.
+// techo5-jarvis gives the device the Jarvis look: the skin for the whole screen (a heads-up display's
+// palette, cards and a faint grid and ring behind the home clock) and the turn screen, a ring that
+// listens, thinks and answers. Nothing of it runs while the screen is drawn; the program puts the
+// pictures and the packs once, and keeps the connection open, as they go when it closes.
 package main
 
 import (
+	"bytes"
 	"context"
-	_ "embed"
+	"embed"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"log"
 	"os/signal"
+	"path"
+	"sort"
+	"strings"
 	"syscall"
+	"time"
 
 	"github.com/HuskerMinion/techo5/echod/pkg/addonapi"
 )
 
 //go:embed pack.json
-var pack []byte
+var skinPack []byte
+
+//go:embed turn.json
+var turnPackJSON []byte
 
 //go:embed assets/jarvis-bg.png
 var background []byte
 
+//go:embed assets/turn/*.png
+var turnFrames embed.FS
+
 const backgroundName = "jarvis-bg.png"
+
+// putEvery keeps the frames to the ten a second the daemon asks for, well inside its 20.
+const putEvery = 100 * time.Millisecond
 
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
@@ -30,7 +47,33 @@ func main() {
 	}
 }
 
+// turnPack is turn.json as the API's own type reads it, so a key it does not know is refused here.
+func turnPack() (addonapi.TurnPack, error) {
+	var p addonapi.TurnPack
+	dec := json.NewDecoder(bytes.NewReader(turnPackJSON))
+	dec.DisallowUnknownFields()
+	return p, dec.Decode(&p)
+}
+
+// frameNames are the frames the turn pack uses, from the files that came with the program.
+func frameNames() ([]string, error) {
+	entries, err := turnFrames.ReadDir("assets/turn")
+	if err != nil {
+		return nil, err
+	}
+	var names []string
+	for _, e := range entries {
+		names = append(names, strings.TrimSuffix(e.Name(), path.Ext(e.Name())))
+	}
+	sort.Strings(names)
+	return names, nil
+}
+
 func run(ctx context.Context) error {
+	pack, err := turnPack()
+	if err != nil {
+		return fmt.Errorf("turn.json: %w", err)
+	}
 	c, err := addonapi.Dial(ctx, "")
 	if err != nil {
 		return err
@@ -40,7 +83,7 @@ func run(ctx context.Context) error {
 	if _, err := c.PutSkinFile(ctx, backgroundName, background); err != nil {
 		return err
 	}
-	warnings, err := c.SetSkinPack(ctx, pack)
+	warnings, err := c.SetSkinPack(ctx, skinPack)
 	if err != nil {
 		return err
 	}
@@ -48,10 +91,32 @@ func run(ctx context.Context) error {
 		log.Printf("skin warning: %s", w)
 	}
 
+	names, err := frameNames()
+	if err != nil {
+		return err
+	}
+	for _, name := range names {
+		b, err := turnFrames.ReadFile("assets/turn/" + name + ".png")
+		if err != nil {
+			return err
+		}
+		if _, err := c.PutTurnFrame(ctx, name, b); err != nil {
+			return fmt.Errorf("frame %s: %w", name, err)
+		}
+		select {
+		case <-ctx.Done():
+			return nil
+		case <-time.After(putEvery):
+		}
+	}
+	if err := c.SetTurnPack(ctx, pack); err != nil {
+		return err
+	}
+
 	for {
 		select {
 		case <-ctx.Done():
-			return c.ClearSkin(context.Background())
+			return letGo(c)
 		case ev, ok := <-c.Events():
 			if !ok {
 				if err := c.Err(); err != nil {
@@ -60,8 +125,14 @@ func run(ctx context.Context) error {
 				return errors.New("the daemon closed the connection")
 			}
 			if ev.Event == addonapi.EventShutdown {
-				return c.ClearSkin(context.Background())
+				return letGo(c)
 			}
 		}
 	}
+}
+
+func letGo(c *addonapi.Client) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	return errors.Join(c.ClearSkin(ctx), c.ClearTurnPack(ctx))
 }

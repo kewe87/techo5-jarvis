@@ -1,0 +1,23 @@
+{
+  "place": "above",
+  "fps": 8,
+  "heading": {
+    "position": "above",
+    "phases": {
+      "listening": {"phase_name": true},
+      "thinking": {"phase_name": true},
+      "replying": {"phase_name": true}
+    }
+  },
+  "words": "none",
+  "phases": {
+    "listening": {"loud": ["ear_0", "ear_1", "ear_2", "ear_3", "ear_4", "ear_5", "ear_6", "ear_7"]},
+    "thinking": {
+      "frames": ["think_0", "think_1", "think_2", "think_3", "think_4", "think_5", "think_6", "think_7", "think_8", "think_9", "think_10", "think_11"],
+      "fps": 8
+    },
+    "replying": {"loud": ["mouth_0", "mouth_1", "mouth_2", "mouth_3", "mouth_4", "mouth_5", "mouth_6", "mouth_7"]},
+    "done": {"frames": ["rest"], "fps": 1, "once": true},
+    "failed": {"frames": ["warn"], "fps": 1}
+  }
+}

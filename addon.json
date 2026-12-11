@@ -1,10 +1,10 @@
 {
   "id": "techo5-jarvis",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "command": ["techo5-jarvis"],
   "ports": [],
   "root": false,
-  "memory_mb": 12,
+  "memory_mb": 16,
   "api": 1,
-  "capabilities": ["screen.skin"]
+  "capabilities": ["screen.skin", "turn.style"]
 }

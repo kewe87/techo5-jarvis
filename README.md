@@ -1,8 +1,14 @@
 # techo5-jarvis
 
-A TECHO5 add-on that gives the screen the Jarvis skin: a near-black ground with cyan and amber, glowing
-cards, the Saira font, and a faint heads-up display grid with corner brackets and a ring behind the home
-clock. It needs the `screen.skin` capability (`skin1`) and runs on the Echo Shows and the Echo Spot.
+A TECHO5 add-on with the Jarvis look, in two parts:
+
+- **The skin** (`screen.skin`): a near-black ground with cyan and amber, glowing cards, the Saira font, and a
+  faint heads-up display grid with corner brackets and a ring behind the home clock.
+- **The turn screen** (`turn.style`): the ring, which swells with your voice as it listens, runs its arcs
+  and sweep while it thinks, and blooms with the answer as it replies. It shows no words of the turn;
+  the device draws the phase's name above it.
+
+It runs on the Echo Shows and the Echo Spot.
 
 Choose it under **Screen skin** on the device or in Home Assistant, listed as *Jarvis (techo5-jarvis)*.
 Nothing of the add-on runs while the screen is drawn: it puts one picture and one skin pack when it starts
@@ -14,13 +20,16 @@ and keeps the connection open.
 | --- | --- |
 | `pack.json` | The skin pack: colors, font, cards, the way active tiles show their state, the background picture. |
 | `assets/jarvis-bg.png` | The background, 1280 by 800: the grid, brackets and the ring at rest. |
-| `addon.json` | The add-on's manifest. |
+| `turn.json` | The turn pack: which frame each phase plays, and that the device draws a heading and no words. |
+| `assets/turn/` | The 30 frames of the ring, 320 by 320 with transparency: `ear_*` and `mouth_*` by how loud the voice is, `think_*` as one turn of the arcs, `rest` and `warn`. |
+| `addon.json` | The add-on's manifest.
 | `main.go` | Puts the picture and the pack, waits for the daemon to stop. |
 | `check.sh` | Builds it and runs it against `techo5-addon-fake`, which checks the skin as a device does and draws previews into `out/`. |
 
 The background is drawn by the display code of the Jarvis skin that TECHO5 builds in on some forks. To make
 it again, run `TestWriteJarvisBackdrop` in `echod/internal/feature/display` with `JARVIS_BACKDROP_OUT` set
-to the file.
+to the file, and `TestWriteJarvisTurnFrames` with `JARVIS_FRAMES_OUT` set to the folder for the frames.
+The frames take 12.3 of the 12.6 MB a turn pack may use.
 
 ## Checking it
 
