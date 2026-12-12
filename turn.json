@@ -1,23 +1,31 @@
 {
   "place": "above",
-  "fps": 8,
+  "fps": 6,
   "heading": {
-    "position": "above",
+    "position": "below",
     "phases": {
       "listening": {"phase_name": true},
       "thinking": {"phase_name": true},
-      "replying": {"phase_name": true}
+      "replying": {"text": "J.A.R.V.I.S."}
     }
   },
   "words": "none",
   "phases": {
-    "listening": {"loud": ["ear_0", "ear_1", "ear_2", "ear_3", "ear_4", "ear_5", "ear_6", "ear_7"]},
+    "listening": {
+      "frames": ["spin_0", "spin_1", "spin_2", "spin_3", "spin_4", "spin_5", "spin_6", "spin_7"],
+      "fps": 5,
+      "loud": ["ear_0", "ear_1", "ear_2", "ear_3"]
+    },
     "thinking": {
       "frames": ["think_0", "think_1", "think_2", "think_3", "think_4", "think_5", "think_6", "think_7", "think_8", "think_9", "think_10", "think_11"],
       "fps": 8
     },
-    "replying": {"loud": ["mouth_0", "mouth_1", "mouth_2", "mouth_3", "mouth_4", "mouth_5", "mouth_6", "mouth_7"]},
-    "done": {"frames": ["rest"], "fps": 1, "once": true},
+    "replying": {
+      "frames": ["spin_0", "spin_1", "spin_2", "spin_3", "spin_4", "spin_5", "spin_6", "spin_7"],
+      "fps": 3,
+      "loud": ["mouth_0", "mouth_1", "mouth_2", "mouth_3"]
+    },
+    "done": {"frames": ["spin_0"], "fps": 1, "once": true},
     "failed": {"frames": ["warn"], "fps": 1}
   }
 }

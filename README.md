@@ -21,7 +21,7 @@ and keeps the connection open.
 | `pack.json` | The skin pack: colors, font, cards, the way active tiles show their state, the background picture. |
 | `assets/jarvis-bg.png` | The background, 1280 by 800: the grid, brackets and the ring at rest. |
 | `turn.json` | The turn pack: which frame each phase plays, and that the device draws a heading and no words. |
-| `assets/turn/` | The 30 frames of the ring, 320 by 320 with transparency: `ear_*` and `mouth_*` by how loud the voice is, `think_*` as one turn of the arcs, `rest` and `warn`. |
+| `assets/turn/` | The 29 frames of the ring, 336 by 336 with transparency and no header: `spin_*` as the loop for listening and replying (`spin_0` for done), `think_*` as one turn of the arcs, `ear_*` and `mouth_*` by how loud the voice is, and `warn`. |
 | `addon.json` | The add-on's manifest.
 | `main.go` | Puts the picture and the pack, waits for the daemon to stop. |
 | `check.sh` | Builds it and runs it against `techo5-addon-fake`, which checks the skin as a device does and draws previews into `out/`. |
@@ -29,7 +29,7 @@ and keeps the connection open.
 The background is drawn by the display code of the Jarvis skin that TECHO5 builds in on some forks. To make
 it again, run `TestWriteJarvisBackdrop` in `echod/internal/feature/display` with `JARVIS_BACKDROP_OUT` set
 to the file, and `TestWriteJarvisTurnFrames` with `JARVIS_FRAMES_OUT` set to the folder for the frames.
-The frames take 12.3 of the 12.6 MB a turn pack may use.
+The frames take 12.2 of the 12.6 MB a turn pack may use.
 
 ## Checking it
 
