@@ -10,6 +10,8 @@ A TECHO5 add-on with the Jarvis look, in two parts:
 
 It runs on the Echo Shows and the Echo Spot.
 
+> **Disclaimer.** This is an independent, non-commercial fan project. It is not affiliated with, endorsed by or sponsored by Marvel, The Walt Disney Company or their affiliates. "J.A.R.V.I.S." is used only to describe the style of the look; all trademarks belong to their owners. No artwork, logos, audio or footage from any film or franchise is included: every graphic is drawn by code.
+
 Choose it under **Screen skin** on the device or in Home Assistant, listed as *Jarvis (techo5-jarvis)*.
 Nothing of the add-on runs while the screen is drawn: it puts one picture and one skin pack when it starts
 and keeps the connection open.
