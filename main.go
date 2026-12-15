@@ -1,7 +1,9 @@
 // techo5-jarvis gives the device the Jarvis look: the skin for the whole screen (a heads-up display's
 // palette, cards and a faint grid and ring behind the home clock) and the turn screen, a ring that
-// listens, thinks and answers. Nothing of it runs while the screen is drawn; the program puts the
-// pictures and the packs once, and keeps the connection open, as they go when it closes.
+// listens, thinks and answers. Where the device runs an add-on's drawing program (turn3, the 2nd gen Echo
+// Show 8 with this fork), its graphics chip draws the ring; everywhere else the device plays the frames.
+// This program puts the pictures, the drawing program and the packs once, and keeps the connection open,
+// as they go when it closes.
 package main
 
 import (
@@ -33,6 +35,12 @@ var background []byte
 
 //go:embed assets/turn/*.png
 var turnFrames embed.FS
+
+//go:embed assets/jarvis.frag
+var ringProgram string
+
+// ringName is what turn.json calls the drawing program.
+const ringName = "ring"
 
 const backgroundName = "jarvis-bg.png"
 
@@ -109,6 +117,11 @@ func run(ctx context.Context) error {
 		case <-time.After(putEvery):
 		}
 	}
+	res, err := c.PutTurnShader(ctx, ringName, ringProgram, nil)
+	if err != nil {
+		return fmt.Errorf("the drawing program: %w", err)
+	}
+	log.Printf("drawing program put: cost %d of %d, this device draws the %s", res.Cost, res.Budget, res.Draws)
 	if err := c.SetTurnPack(ctx, pack); err != nil {
 		return err
 	}
@@ -124,8 +137,14 @@ func run(ctx context.Context) error {
 				}
 				return errors.New("the daemon closed the connection")
 			}
-			if ev.Event == addonapi.EventShutdown {
+			switch ev.Event {
+			case addonapi.EventShutdown:
 				return letGo(c)
+			case addonapi.EventTurnShaderState:
+				var s addonapi.TurnShaderState
+				if err := json.Unmarshal(ev.Data, &s); err == nil {
+					log.Printf("drawing program: %s %s", s.State, s.Reason)
+				}
 			}
 		}
 	}

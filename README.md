@@ -8,7 +8,12 @@ A TECHO5 add-on with the Jarvis look, in two parts:
   and sweep while it thinks, and blooms with the answer as it replies. It shows no words of the turn;
   the device draws the phase's name above it.
 
-It runs on the Echo Shows and the Echo Spot.
+It runs on the Echo Shows and the Echo Spot. On a 2nd gen Echo Show 8 with the
+[Jarvis edition](https://github.com/kewe87/techo5) the graphics chip draws the ring live (`turn.shader`), which follows
+the voice in every tick and turns without steps. Everywhere else, and at night, the device plays the frames of the same ring.
+
+Since 0.4.0 the add-on needs a device that knows `turn3`, an extension of that fork. The original TECHO5 stays with
+0.3.0 from its own catalog, which is the same ring in frames.
 
 > **Disclaimer.** This is an independent, non-commercial fan project. It is not affiliated with, endorsed by or sponsored by Marvel, The Walt Disney Company or their affiliates. "J.A.R.V.I.S." is used only to describe the style of the look; all trademarks belong to their owners. No artwork, logos, audio or footage from any film or franchise is included: every graphic is drawn by code.
 
@@ -24,6 +29,7 @@ and keeps the connection open.
 | `assets/jarvis-bg.png` | The background, 1280 by 800: the grid, brackets and the ring at rest. |
 | `turn.json` | The turn pack: which frame each phase plays, and that the device draws a heading and no words. |
 | `assets/turn/` | The 29 frames of the ring, 336 by 336 with transparency and no header: `spin_*` as the loop for listening and replying (`spin_0` for done), `think_*` as one turn of the arcs, `ear_*` and `mouth_*` by how loud the voice is, and `warn`. |
+| `assets/jarvis.frag` | The ring as a drawing program for the graphics chip, worked out from the same sums as the frames. |
 | `addon.json` | The add-on's manifest.
 | `main.go` | Puts the picture and the pack, waits for the daemon to stop. |
 | `check.sh` | Builds it and runs it against `techo5-addon-fake`, which checks the skin as a device does and draws previews into `out/`. |

@@ -78,3 +78,20 @@ func TestTheFramesFitTheDevicesBudget(t *testing.T) {
 	}
 	t.Logf("%d frames, %d of %d bytes", len(names), cost, addonapi.MaxTurnBudget)
 }
+
+func TestTheDeviceTakesTheRingsProgram(t *testing.T) {
+	cost, err := addonapi.ValidTurnShader(ringProgram)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("cost %d of %d, %d of %d bytes", cost.Total, addonapi.MaxShaderCost, len(ringProgram), addonapi.MaxShaderSource)
+	pack, err := turnPack()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{addonapi.TurnListening, addonapi.TurnThinking, addonapi.TurnReplying, addonapi.TurnDone, addonapi.TurnFailed} {
+		if ref := pack.Phases[name].Shader; ref == nil || ref.Name != ringName {
+			t.Errorf("%s: drawn by %v, not by %s", name, ref, ringName)
+		}
+	}
+}
