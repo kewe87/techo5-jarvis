@@ -1,6 +1,6 @@
 {
   "id": "techo5-jarvis",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "command": ["techo5-jarvis"],
   "ports": [],
   "root": false,

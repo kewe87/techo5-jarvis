@@ -1,9 +1,9 @@
-// techo5-jarvis gives the device the Jarvis look: the skin for the whole screen (a heads-up display's
-// palette, cards and a faint grid and ring behind the home clock) and the turn screen, a ring that
-// listens, thinks and answers. Where the device runs an add-on's drawing program (turn3, the 2nd gen Echo
-// Show 8 with this fork), its graphics chip draws the ring; everywhere else the device plays the frames.
-// This program puts the pictures, the drawing program and the packs once, and keeps the connection open,
-// as they go when it closes.
+// techo5-jarvis gives the device the whole Jarvis look: the skin (a heads-up display's palette, cards, a
+// faint grid behind the home clock, and how the weather, the rain map and the calendar are laid out) and the
+// turn screen, a ring that listens, thinks and answers, goes into the corner for an answer's page and rests
+// there. Where the device runs an add-on's drawing program (the 2nd gen Echo Show 8 with this fork), its
+// graphics chip draws the ring; everywhere else the device plays the frames. This program puts the pictures,
+// the drawing program and the packs once, and keeps the connection open, as they go when it closes.
 package main
 
 import (
@@ -30,9 +30,6 @@ var skinPack []byte
 //go:embed turn.json
 var turnPackJSON []byte
 
-//go:embed assets/jarvis-bg.png
-var background []byte
-
 //go:embed assets/turn/*.png
 var turnFrames embed.FS
 
@@ -41,8 +38,6 @@ var ringProgram string
 
 // ringName is what turn.json calls the drawing program.
 const ringName = "ring"
-
-const backgroundName = "jarvis-bg.png"
 
 // putEvery keeps the frames to the ten a second the daemon asks for, well inside its 20.
 const putEvery = 100 * time.Millisecond
@@ -88,9 +83,6 @@ func run(ctx context.Context) error {
 	}
 	defer c.Close()
 
-	if _, err := c.PutSkinFile(ctx, backgroundName, background); err != nil {
-		return err
-	}
 	warnings, err := c.SetSkinPack(ctx, skinPack)
 	if err != nil {
 		return err

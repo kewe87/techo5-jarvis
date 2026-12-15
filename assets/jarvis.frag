@@ -1,7 +1,7 @@
 // The Jarvis ring, worked out for every pixel from its distance and angle from the middle.
 //
 // prm0: the line's colour, and how bright the phase is. prm1: the hot core's colour, and how bright the phase
-// before was. prm2, prm3: the two colours of the phase before.
+// before was. prm2: the line's colour in the phase before, and how far its core was from that to white.
 //
 // A program keeps nothing from one picture to the next, so what eases from the phase before is worked out from
 // how long this one lasts. How far the ring had turned by then is not known after listening and after
@@ -160,7 +160,7 @@ vec4 shade(vec2 p) {
   }
 
   vec3 line = mix(prm2.rgb, prm0.rgb, k);
-  vec3 core = mix(prm3.rgb, prm1.rgb, k);
+  vec3 core = mix(mix(prm2.rgb, vec3(1.0), prm2.w), prm1.rgb, k);
   vec3 c = min(line * (acc.x + 0.55 * acc.y) + core * hot, vec3(1.0));
   return vec4(c, max(c.r, max(c.g, c.b)));
 }

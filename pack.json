@@ -20,8 +20,20 @@
   "on": {
     "style": "glow"
   },
-  "background": {
-    "kind": "image",
-    "image": "jarvis-bg.png"
+  "clock": {
+    "backdrop": "grid"
+  },
+  "pages": {
+    "layout": "command",
+    "anims": {
+      "weather.now": "sky",
+      "weather.day.1": "sky",
+      "weather.day.2": "sky",
+      "weather.day.3": "sky",
+      "weather.day.4": "sky",
+      "weather.day.5": "sky",
+      "radar.home": "pulse",
+      "calendar.next": "glow"
+    }
   }
 }

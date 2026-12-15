@@ -1,36 +1,30 @@
 {
   "place": "above",
   "fps": 6,
-  "heading": {
-    "position": "below",
-    "phases": {
-      "listening": {"phase_name": true},
-      "thinking": {"phase_name": true},
-      "replying": {"text": "J.A.R.V.I.S."}
-    }
-  },
+  "header": {"title": "J.A.R.V.I.S.", "phase": true, "rules": true},
+  "dock": {"rest": "rest", "spin": true},
   "words": "none",
   "phases": {
     "listening": {
       "frames": ["spin_0", "spin_1", "spin_2", "spin_3", "spin_4", "spin_5", "spin_6", "spin_7"],
       "fps": 5,
       "loud": ["ear_0", "ear_1", "ear_2", "ear_3"],
-      "shader": {"name": "ring", "params": [0.31, 0.847, 1, 0.9, 0.843, 0.969, 1, 0.9, 0.31, 0.847, 1, 0, 0.843, 0.969, 1]}
+      "shader": {"name": "ring", "params": [0.31, 0.847, 1, 0.9, 0.843, 0.969, 1, 0.9, 0.31, 0.847, 1, 0.78]}
     },
     "thinking": {
       "frames": ["think_0", "think_1", "think_2", "think_3", "think_4", "think_5", "think_6", "think_7", "think_8", "think_9", "think_10", "think_11"],
       "fps": 8,
-      "shader": {"name": "ring", "params": [0.31, 0.847, 1, 1, 0.843, 0.969, 1, 0.9, 0.31, 0.847, 1, 0, 0.843, 0.969, 1]}
+      "shader": {"name": "ring", "params": [0.31, 0.847, 1, 1, 0.843, 0.969, 1, 0.9, 0.31, 0.847, 1, 0.78]}
     },
     "replying": {
       "frames": ["spin_0", "spin_1", "spin_2", "spin_3", "spin_4", "spin_5", "spin_6", "spin_7"],
       "fps": 3,
       "loud": ["mouth_0", "mouth_1", "mouth_2", "mouth_3"],
-      "shader": {"name": "ring", "params": [0.31, 0.847, 1, 1, 0.843, 0.969, 1, 1, 0.31, 0.847, 1, 0, 0.843, 0.969, 1]}
+      "shader": {"name": "ring", "params": [0.31, 0.847, 1, 1, 0.843, 0.969, 1, 1, 0.31, 0.847, 1, 0.78]}
     },
     "done": {"frames": ["spin_0"], "fps": 1, "once": true,
-      "shader": {"name": "ring", "params": [0.31, 0.847, 1, 0.95, 0.843, 0.969, 1, 1, 0.31, 0.847, 1, 0, 0.843, 0.969, 1]}},
+      "shader": {"name": "ring", "params": [0.31, 0.847, 1, 0.95, 0.843, 0.969, 1, 1, 0.31, 0.847, 1, 0.78]}},
     "failed": {"frames": ["warn"], "fps": 1,
-      "shader": {"name": "ring", "params": [1, 0.702, 0.278, 0.85, 1, 0.918, 0.784, 1, 0.31, 0.847, 1, 0, 0.843, 0.969, 1]}}
+      "shader": {"name": "ring", "params": [1, 0.702, 0.278, 0.85, 1, 0.918, 0.784, 1, 0.31, 0.847, 1, 0.78]}}
   }
 }

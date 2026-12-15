@@ -7,7 +7,7 @@ import (
 )
 
 func TestTheSkinFits(t *testing.T) {
-	warnings, err := addonapi.ValidSkinPack(skinPack, map[string][]byte{backgroundName: background})
+	warnings, err := addonapi.ValidSkinPack(skinPack, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -40,6 +40,10 @@ func TestTheTurnPackNamesOnlyFramesItHas(t *testing.T) {
 			}
 		}
 	}
+	if pack.Dock == nil || !have[pack.Dock.Rest] {
+		t.Fatal("no still to rest with")
+	}
+	used[pack.Dock.Rest] = true
 	for n := range have {
 		if !used[n] {
 			t.Errorf("frame %s is put but no phase uses it", n)
