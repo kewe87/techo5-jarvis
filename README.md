@@ -13,7 +13,7 @@ On the 2nd gen Echo Show 8 the graphics chip draws the ring live. The other Echo
 at night, play the frames of the same ring and draw the pages as they are without a skin.
 
 Since 0.5.0 the add-on needs a device that knows `skin2`, `turn3` and `turn4`, extensions of the
-[Jarvis edition](https://github.com/kewe87/techo5), in a release newer than v1.6.77.1_kw87. The original TECHO5 stays with an older
+[Jarvis edition](https://github.com/kewe87/techo5), v1.6.78.1_kw87 or newer. The original TECHO5 stays with an older
 version from its own catalog.
 
 > **Disclaimer.** This is an independent, non-commercial fan project. It is not affiliated with, endorsed by or sponsored by Marvel, The Walt Disney Company or their affiliates. "J.A.R.V.I.S." is used only to describe the style of the look; all trademarks belong to their owners. No artwork, logos, audio or footage from any film or franchise is included: every graphic is drawn by code.
