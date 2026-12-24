@@ -5,7 +5,9 @@ or newer.
 
 | File | Language | What it does |
 | --- | --- | --- |
-| `ja-sir-de.soundpack` | German | The device answers the wake word with a spoken "Ja, Sir" instead of a tone. |
+| `ja-sir-de.soundpack` | 🇩🇪 German | The device answers the wake word with a spoken "Ja, Sir" ("Yes, Sir") instead of a tone. |
+
+🇩🇪 "Ja, Sir" is spoken in German and is meant for German-speaking homes.
 
 ## Putting one on
 
@@ -19,7 +21,7 @@ another tone.
 
 Leave **Microphone echo cancellation** on, and give a longer request once the answer has been said.
 
-## Auf Deutsch
+## 🇩🇪 Auf Deutsch
 
 1. Datei herunterladen.
 2. Die Einrichtungsseite des Geräts im Browser öffnen, zu **Sound**, **Sounds of your own** gehen und die Datei unter
